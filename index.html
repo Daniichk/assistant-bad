@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Rude Assistant</title>
+    <title>The Rude Assistant - Student Edition</title>
     <style>
         * {
             margin: 0;
@@ -27,7 +27,7 @@
             border: 2px solid #ff4444;
             border-radius: 10px;
             padding: 40px;
-            max-width: 600px;
+            max-width: 700px;
             width: 100%;
             box-shadow: 0 0 20px rgba(255, 68, 68, 0.5);
         }
@@ -55,8 +55,8 @@
             border-radius: 5px;
             padding: 20px;
             margin-bottom: 20px;
-            min-height: 100px;
-            max-height: 300px;
+            min-height: 120px;
+            max-height: 350px;
             overflow-y: auto;
         }
 
@@ -161,7 +161,7 @@
             }
 
             .chat-box {
-                min-height: 80px;
+                min-height: 100px;
             }
         }
     </style>
@@ -170,16 +170,16 @@
     <div class="container">
         <div class="header">
             <h1>The Rude Assistant</h1>
-            <p>Your least favorite chatbot</p>
+            <p>Your honest guide through student life</p>
         </div>
 
         <div class="chat-box" id="chatBox">
             <div class="message">
-                <span class="assistant">Assistant:</span> Hello, how are you feeling on a scale of 1 to 10?
+                <span class="assistant">Assistant:</span> Hello student, how are you feeling on a scale of 1 to 10?
             </div>
         </div>
 
-        <!-- Initial Question -->
+        <!-- Initial Mood Question -->
         <div class="input-section active" id="initialQuestion">
             <div class="question">Rate your mood (1-10):</div>
             <input type="number" id="moodInput" min="1" max="10" placeholder="Enter a number between 1 and 10">
@@ -188,13 +188,121 @@
 
         <!-- Depression Follow-up -->
         <div class="input-section" id="depressionQuestion">
-            <div class="question">Are you in deep depression?</div>
+            <div class="question">Are you dealing with depression?</div>
             <select id="depressionSelect">
                 <option value="">Select an option...</option>
-                <option value="1">1 = yes</option>
-                <option value="2">2 = no</option>
+                <option value="1">Yes, it's tough</option>
+                <option value="2">No, I'm fine</option>
             </select>
             <button onclick="handleDepressionInput()">Submit</button>
+        </div>
+
+        <!-- Low Energy Question -->
+        <div class="input-section" id="lowEnergyQuestion">
+            <div class="question">What's draining your energy?</div>
+            <select id="lowEnergySelect">
+                <option value="">Select an option...</option>
+                <option value="1">Too many deadlines</option>
+                <option value="2">Social obligations</option>
+                <option value="3">Just tired of everything</option>
+            </select>
+            <button onclick="handleLowEnergyInput()">Submit</button>
+        </div>
+
+        <!-- Study Habits Question -->
+        <div class="input-section" id="studyQuestion">
+            <div class="question">How are your study habits?</div>
+            <select id="studySelect">
+                <option value="">Select an option...</option>
+                <option value="1">Crushing it</option>
+                <option value="2">Pretty decent</option>
+                <option value="3">What study habits?</option>
+            </select>
+            <button onclick="handleStudyInput()">Submit</button>
+        </div>
+
+        <!-- Social Life Question -->
+        <div class="input-section" id="socialQuestion">
+            <div class="question">How's your social life?</div>
+            <select id="socialSelect">
+                <option value="">Select an option...</option>
+                <option value="1">Amazing, lots of friends</option>
+                <option value="2">Good, a few close friends</option>
+                <option value="3">Non-existent</option>
+            </select>
+            <button onclick="handleSocialInput()">Submit</button>
+        </div>
+
+        <!-- Sleep Question -->
+        <div class="input-section" id="sleepQuestion">
+            <div class="question">How much sleep are you getting?</div>
+            <select id="sleepSelect">
+                <option value="">Select an option...</option>
+                <option value="1">8+ hours</option>
+                <option value="2">5-7 hours</option>
+                <option value="3">Less than 5 hours</option>
+            </select>
+            <button onclick="handleSleepInput()">Submit</button>
+        </div>
+
+        <!-- Procrastination Question -->
+        <div class="input-section" id="procrastinationQuestion">
+            <div class="question">How much do you procrastinate?</div>
+            <select id="procrastinationSelect">
+                <option value="">Select an option...</option>
+                <option value="1">Never, I'm on top of it</option>
+                <option value="2">Sometimes, it's manageable</option>
+                <option value="3">Always, it's a problem</option>
+            </select>
+            <button onclick="handleProcrastinationInput()">Submit</button>
+        </div>
+
+        <!-- Finance Question -->
+        <div class="input-section" id="financeQuestion">
+            <div class="question">How's your financial situation?</div>
+            <select id="financeSelect">
+                <option value="">Select an option...</option>
+                <option value="1">Doing well</option>
+                <option value="2">Getting by</option>
+                <option value="3">Broke</option>
+            </select>
+            <button onclick="handleFinanceInput()">Submit</button>
+        </div>
+
+        <!-- Career Question -->
+        <div class="input-section" id="careerQuestion">
+            <div class="question">Do you know what you want to do career-wise?</div>
+            <select id="careerSelect">
+                <option value="">Select an option...</option>
+                <option value="1">Yes, I have a plan</option>
+                <option value="2">Kind of, still figuring it out</option>
+                <option value="3">No idea whatsoever</option>
+            </select>
+            <button onclick="handleCareerInput()">Submit</button>
+        </div>
+
+        <!-- Health Question -->
+        <div class="input-section" id="healthQuestion">
+            <div class="question">How's your physical health?</div>
+            <select id="healthSelect">
+                <option value="">Select an option...</option>
+                <option value="1">Excellent, I exercise regularly</option>
+                <option value="2">Okay, I try sometimes</option>
+                <option value="3">Neglected, I should take care of myself</option>
+            </select>
+            <button onclick="handleHealthInput()">Submit</button>
+        </div>
+
+        <!-- Relationships Question -->
+        <div class="input-section" id="relationshipsQuestion">
+            <div class="question">How are your relationships?</div>
+            <select id="relationshipsSelect">
+                <option value="">Select an option...</option>
+                <option value="1">Strong and supportive</option>
+                <option value="2">Good enough</option>
+                <option value="3">Complicated</option>
+            </select>
+            <button onclick="handleRelationshipsInput()">Submit</button>
         </div>
 
         <!-- Stupid Confirmation -->
@@ -213,6 +321,10 @@
     </div>
 
     <script>
+        let conversationState = {
+            moodLevel: 0
+        };
+
         function appendMessage(sender, text) {
             const chatBox = document.getElementById('chatBox');
             const message = document.createElement('div');
@@ -231,7 +343,9 @@
         function showSection(sectionId) {
             const sections = document.querySelectorAll('.input-section');
             sections.forEach(section => section.classList.remove('active'));
-            document.getElementById(sectionId).classList.add('active');
+            if (sectionId) {
+                document.getElementById(sectionId).classList.add('active');
+            }
         }
 
         function handleMoodInput() {
@@ -243,93 +357,280 @@
                 return;
             }
 
+            conversationState.moodLevel = moodValue;
             appendMessage('You', moodValue);
             document.getElementById('moodInput').value = '';
 
             if (moodValue === 1) {
-                appendMessage('Assistant', "Are you in deep depression? (1 = yes, 2 = no)");
+                appendMessage('Assistant', "Ouch. That bad, huh?");
+                appendMessage('Assistant', "Are you dealing with depression?");
                 showSection('depressionQuestion');
             } else if (moodValue === 2) {
-                appendMessage('Assistant', "HAHAHAHAHA");
-                appendMessage('Assistant', "You are stupid!!!");
-                appendMessage('Assistant', "Don't you agree? (yes/no):");
-                showSection('stupidQuestion');
+                appendMessage('Assistant', "Low vibes detected!");
+                appendMessage('Assistant', "What's draining your energy?");
+                showSection('lowEnergyQuestion');
             } else if (moodValue === 3) {
                 appendMessage('Assistant', "Nothing just an accident - David Goggins. Is that how you see yourself?");
-                disableAllSections();
+                setTimeout(() => askFollowUp(), 500);
             } else if (moodValue === 4) {
-                appendMessage('Assistant', "BANANA LECLERC - Charles Leclerc. Does that make any sense to you? Because it certainly doesn't to me.");
-                disableAllSections();
+                appendMessage('Assistant', "BANANA LECLERC - Charles Leclerc. You're just mediocre today, aren't you?");
+                setTimeout(() => askFollowUp(), 500);
             } else if (moodValue === 5) {
-                appendMessage('Assistant', "Just a normal day! For you, perhaps. Are you sure you're not just… bored? Or perhaps just oblivious?");
-                disableAllSections();
+                appendMessage('Assistant', "Just a normal day! For you, perhaps. Are you sure you're not just bored? Or perhaps just going through the motions?");
+                setTimeout(() => askFollowUp(), 500);
             } else if (moodValue === 6) {
-                appendMessage('Assistant', "7. Are you sure you're not seeing things? Or is your perception just a bit… off?");
-                disableAllSections();
+                appendMessage('Assistant', "Wait, you're on a 7 aren't you? You're always off by one, aren't you? Just average, nothing special.");
+                setTimeout(() => askFollowUp(), 500);
             } else if (moodValue === 7) {
-                appendMessage('Assistant', "Bro where is six??? Are you even paying attention? Or are you just guessing?");
-                disableAllSections();
+                appendMessage('Assistant', "Bro where is six??? Anyway, that's decent. Let's see what's really going on.");
+                setTimeout(() => askFollowUp(), 500);
             } else if (moodValue === 8) {
-                appendMessage('Assistant', "nothing just infinity. Like your potential for understanding, I assume?");
-                disableAllSections();
+                appendMessage('Assistant', "Pretty good! But infinite potential? Yeah right. Let's find out more about you.");
+                setTimeout(() => askFollowUp(), 500);
             } else if (moodValue === 9) {
-                appendMessage('Assistant', "cerca. Are you looking for an answer? Because you're certainly not providing one.");
-                disableAllSections();
+                appendMessage('Assistant', "Almost there at the top! So close yet so far. What's missing?");
+                setTimeout(() => askFollowUp(), 500);
             } else if (moodValue === 10) {
-                appendMessage('Assistant', "absolute cinema. Is that what you call this interaction? Because I'm finding it more of a tragedy.");
-                disableAllSections();
+                appendMessage('Assistant', "Absolute cinema! You think this is a movie? Let's ground you in reality.");
+                setTimeout(() => askFollowUp(), 500);
             }
+        }
+
+        function askFollowUp() {
+            const randomQuestion = Math.floor(Math.random() * 7);
+            const questions = [
+                { section: 'studyQuestion', message: 'How are your study habits?' },
+                { section: 'socialQuestion', message: 'How is your social life?' },
+                { section: 'sleepQuestion', message: 'How much sleep are you getting?' },
+                { section: 'procrastinationQuestion', message: 'How much do you procrastinate?' },
+                { section: 'financeQuestion', message: 'How is your financial situation?' },
+                { section: 'careerQuestion', message: 'Do you know what you want to do career-wise?' },
+                { section: 'healthQuestion', message: 'How is your physical health?' }
+            ];
+
+            appendMessage('Assistant', questions[randomQuestion].message);
+            showSection(questions[randomQuestion].section);
         }
 
         function handleDepressionInput() {
             const select = document.getElementById('depressionSelect');
             const value = select.value;
 
-            if (!value) {
-                appendMessage('Assistant', "Seriously? You can't even pick a '1' or a '2'? Is basic comprehension too much to ask?");
-                return;
-            }
+            if (!value) return;
 
-            appendMessage('You', value === '1' ? '1 (yes)' : '2 (no)');
+            appendMessage('You', select.options[select.selectedIndex].text);
             select.value = '';
 
             if (value === '1') {
-                appendMessage('Assistant', "Hah! Figures. Now, are you doing anything to address it, or just wallowing?");
+                appendMessage('Assistant', "That's rough. Are you getting help? Because wallowing isn't a strategy.");
+                appendMessage('Assistant', "What's your biggest stressor right now?");
+                showSection('studyQuestion');
             } else {
-                appendMessage('Assistant', "Are you *sure* about that? Because your initial response suggests otherwise. Let's dig a little deeper...");
+                appendMessage('Assistant', "Lucky you. Most students are drowning.");
+                appendMessage('Assistant', "Let's talk about your life then.");
+                setTimeout(() => askFollowUp(), 500);
             }
-            disableAllSections();
+        }
+
+        function handleLowEnergyInput() {
+            const select = document.getElementById('lowEnergySelect');
+            const value = select.value;
+
+            if (!value) return;
+
+            appendMessage('You', select.options[select.selectedIndex].text);
+            select.value = '';
+
+            const responses = {
+                '1': "Deadlines are a pain. Welcome to adult life, I guess.",
+                '2': "Social obligations? That's what happens when people think you're worth their time.",
+                '3': "Everything? Yeah, that's what burnout looks like. Maybe take a break?"
+            };
+
+            appendMessage('Assistant', responses[value]);
+            setTimeout(() => askFollowUp(), 500);
+        }
+
+        function handleStudyInput() {
+            const select = document.getElementById('studySelect');
+            const value = select.value;
+
+            if (!value) return;
+
+            appendMessage('You', select.options[select.selectedIndex].text);
+            select.value = '';
+
+            if (value === '1') {
+                appendMessage('Assistant', "Crushing it? Wow, look at you being productive! Don't burn out.");
+            } else if (value === '2') {
+                appendMessage('Assistant', "Decent is the participation trophy of grades. But hey, it works.");
+            } else {
+                appendMessage('Assistant', "Study habits? More like study fantasies. You're just winging it, aren't you?");
+            }
+            setTimeout(() => askFollowUp(), 500);
+        }
+
+        function handleSocialInput() {
+            const select = document.getElementById('socialSelect');
+            const value = select.value;
+
+            if (!value) return;
+
+            appendMessage('You', select.options[select.selectedIndex].text);
+            select.value = '';
+
+            if (value === '1') {
+                appendMessage('Assistant', "Popular kid, huh? Don't let it get to your head.");
+            } else if (value === '2') {
+                appendMessage('Assistant', "Quality over quantity, I see. Wise choice.");
+            } else {
+                appendMessage('Assistant', "Non-existent? That's what Discord servers are for, I guess.");
+            }
+            setTimeout(() => askFollowUp(), 500);
+        }
+
+        function handleSleepInput() {
+            const select = document.getElementById('sleepSelect');
+            const value = select.value;
+
+            if (!value) return;
+
+            appendMessage('You', select.options[select.selectedIndex].text);
+            select.value = '';
+
+            if (value === '1') {
+                appendMessage('Assistant', "8 hours? You're living the dream. Literally.");
+            } else if (value === '2') {
+                appendMessage('Assistant', "5-7 hours... that's the sweet spot of survival mode.");
+            } else {
+                appendMessage('Assistant', "Less than 5? That's not a lifestyle, that's self-sabotage. But hey, all-nighters are fun, right?");
+            }
+            setTimeout(() => askFollowUp(), 500);
+        }
+
+        function handleProcrastinationInput() {
+            const select = document.getElementById('procrastinationSelect');
+            const value = select.value;
+
+            if (!value) return;
+
+            appendMessage('You', select.options[select.selectedIndex].text);
+            select.value = '';
+
+            if (value === '1') {
+                appendMessage('Assistant', "Never procrastinating? Are you even human? Or just lying to yourself?");
+            } else if (value === '2') {
+                appendMessage('Assistant', "Sometimes? That's everyone. You're not special.");
+            } else {
+                appendMessage('Assistant', "Always? Yeah, that's a problem. But at least you're self-aware.");
+            }
+            setTimeout(() => askFollowUp(), 500);
+        }
+
+        function handleFinanceInput() {
+            const select = document.getElementById('financeSelect');
+            const value = select.value;
+
+            if (!value) return;
+
+            appendMessage('You', select.options[select.selectedIndex].text);
+            select.value = '';
+
+            if (value === '1') {
+                appendMessage('Assistant', "Doing well? Good for you. Stop bragging.");
+            } else if (value === '2') {
+                appendMessage('Assistant', "Getting by? That's the student struggle. At least you're not starving.");
+            } else {
+                appendMessage('Assistant', "Broke? Welcome to the club. There's millions of us.");
+            }
+            setTimeout(() => askFollowUp(), 500);
+        }
+
+        function handleCareerInput() {
+            const select = document.getElementById('careerSelect');
+            const value = select.value;
+
+            if (!value) return;
+
+            appendMessage('You', select.options[select.selectedIndex].text);
+            select.value = '';
+
+            if (value === '1') {
+                appendMessage('Assistant', "You have a plan? Congrats on not being lost like everyone else.");
+            } else if (value === '2') {
+                appendMessage('Assistant', "Kind of figuring it out? Yeah, that's what we're all doing. Fake it till you make it.");
+            } else {
+                appendMessage('Assistant', "No idea? Don't worry, you've got time... maybe. The clock is ticking though.");
+            }
+            setTimeout(() => askFollowUp(), 500);
+        }
+
+        function handleHealthInput() {
+            const select = document.getElementById('healthSelect');
+            const value = select.value;
+
+            if (!value) return;
+
+            appendMessage('You', select.options[select.selectedIndex].text);
+            select.value = '';
+
+            if (value === '1') {
+                appendMessage('Assistant', "Exercising regularly? That's impressive. Most students are one breath away from a fitness commercial.");
+            } else if (value === '2') {
+                appendMessage('Assistant', "You try sometimes? That's more than most. Baby steps.");
+            } else {
+                appendMessage('Assistant', "Neglected? Yeah, that's what happens when you prioritize everything else. Your body will remind you soon enough.");
+            }
+            setTimeout(() => askFollowUp(), 500);
+        }
+
+        function handleRelationshipsInput() {
+            const select = document.getElementById('relationshipsSelect');
+            const value = select.value;
+
+            if (!value) return;
+
+            appendMessage('You', select.options[select.selectedIndex].text);
+            select.value = '';
+
+            if (value === '1') {
+                appendMessage('Assistant', "Strong and supportive? You're lucky. Hold onto those people.");
+            } else if (value === '2') {
+                appendMessage('Assistant', "Good enough? That's the bare minimum, but it counts.");
+            } else {
+                appendMessage('Assistant', "Complicated? Everything is at your age. That's not a problem, that's growth.");
+            }
+            
+            appendMessage('Assistant', "So here's the thing about you, student...");
+            appendMessage('Assistant', "You're just like everyone else - trying your best, sometimes failing, sometimes winning. Don't you agree?");
+            showSection('stupidQuestion');
         }
 
         function handleStupidInput() {
             const select = document.getElementById('stupidSelect');
             const value = select.value;
 
-            if (!value) {
-                return;
-            }
+            if (!value) return;
 
             appendMessage('You', value);
             select.value = '';
 
             if (value.toLowerCase() === 'yes') {
-                appendMessage('Assistant', "I knew it. Glad we're on the same page.");
+                appendMessage('Assistant', "I knew it. Glad we could have this honest conversation.");
             } else {
-                appendMessage('Assistant', "Oh, you think you're an exception? How quaint.");
+                appendMessage('Assistant', "Oh, you think you're different? Well, maybe you are. But probably not.");
             }
-            disableAllSections();
-        }
-
-        function disableAllSections() {
-            const sections = document.querySelectorAll('.input-section');
-            sections.forEach(section => section.classList.remove('active'));
+            
+            appendMessage('Assistant', "Remember: being direct is just honesty without the filter. Now go do something productive.");
+            showSection(null);
         }
 
         function resetConversation() {
-            document.getElementById('chatBox').innerHTML = '<div class="message"><span class="assistant">Assistant:</span> Hello, how are you feeling on a scale of 1 to 10?</div>';
+            document.getElementById('chatBox').innerHTML = '<div class="message"><span class="assistant">Assistant:</span> Hello student, how are you feeling on a scale of 1 to 10?</div>';
             document.getElementById('moodInput').value = '';
             document.getElementById('depressionSelect').value = '';
             document.getElementById('stupidSelect').value = '';
+            conversationState.moodLevel = 0;
             showSection('initialQuestion');
         }
 
@@ -338,12 +639,26 @@
             if (event.key === 'Enter') handleMoodInput();
         });
 
-        document.getElementById('depressionSelect').addEventListener('keypress', function(event) {
-            if (event.key === 'Enter') handleDepressionInput();
-        });
-
-        document.getElementById('stupidSelect').addEventListener('keypress', function(event) {
-            if (event.key === 'Enter') handleStupidInput();
+        // Add keyboard support for all selects
+        document.querySelectorAll('select').forEach(select => {
+            select.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    const handlers = {
+                        'depressionSelect': handleDepressionInput,
+                        'lowEnergySelect': handleLowEnergyInput,
+                        'studySelect': handleStudyInput,
+                        'socialSelect': handleSocialInput,
+                        'sleepSelect': handleSleepInput,
+                        'procrastinationSelect': handleProcrastinationInput,
+                        'financeSelect': handleFinanceInput,
+                        'careerSelect': handleCareerInput,
+                        'healthSelect': handleHealthInput,
+                        'relationshipsSelect': handleRelationshipsInput,
+                        'stupidSelect': handleStupidInput
+                    };
+                    if (handlers[this.id]) handlers[this.id]();
+                }
+            });
         });
     </script>
 </body>
